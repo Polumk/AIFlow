@@ -17,6 +17,8 @@ curl -fsSL https://raw.githubusercontent.com/Polumk/AIFlow/main/AGENTS.md -o AGE
 2. 使用支援 `AGENTS.md` 的 AI Coding 工具開啟該專案，直接輸入「開始」或描述你的想法。
 3. AI 偵測到專案尚無 `docs/STATE.md`，就會自動進入 **Phase 0：需求訪談**，以每輪 2～4 題（附推薦選項）快速收斂需求。
 
+> **工具相容提示**：Codex、Cursor、Antigravity 等工具會自動讀取 `AGENTS.md`；若使用 **Claude Code**，可在專案根目錄執行 `ln -s AGENTS.md CLAUDE.md`（或新增只含一行 `@AGENTS.md` 的 `CLAUDE.md`），即可共用同一份規範。
+
 ---
 
 ## 核心特色
