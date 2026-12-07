@@ -27,6 +27,7 @@ curl -fsSL https://raw.githubusercontent.com/Polumk/AIFlow/main/AGENTS.md -o AGE
 - **跨工具通用**：以 `AGENTS.md` 作為單一真相來源（SSOT），所有指令皆採純文字 `@command`，不綁定特定 IDE。
 - **硬門檻與先規格後實作（Spec-First）**：進入 Phase 3 前禁止寫業務程式碼；每個階段皆須經人工明確核准才能推進，實作中若發現規格漏洞必先停下同步更新規格（No Silent Drift）。
 - **多 Feature 編號演進**：每個功能獨立存放於 `docs/specs/<NNN>-<slug>/`，並透過 `docs/STATE.md` 繼承技術棧與專案慣例。
+- **人機與多 Agent 分工護欄**：明確劃分人機決策邊界，並內建 Subagent 協作規範（單一總控維護 `STATE.md`、唯讀調研分流、互斥檔案白名單平行實作）。
 - **內建 Token 節省機制**：按需讀取（Lazy Loading）、寫檔後不覆誦全文、局部 diff 修改、增量驗證，並支援階段結算與 `@compact` 方便開新對話無損接續。
 
 ---
@@ -63,12 +64,14 @@ curl -fsSL https://raw.githubusercontent.com/Polumk/AIFlow/main/AGENTS.md -o AGE
 
 ## 常用指令
 
+> 若所在編輯器輸入 `@` 會觸發附加檔案選單，可改用 `/指令` 或直接輸入純文字指令名（如 `status`、`next`、`fast`）。
+
 | 指令 | 作用 |
 | :--- | :--- |
 | `@status` | 查看目前 Active Feature、所在 Phase、進度與待確認事項 |
 | `@next` | 檢查目前階段門檻，通過則推進至下一階段 |
 | `@phase <discuss\|spec\|plan\|implement>` | 切換或退回至指定階段 |
 | `@new <功能名稱>` | 開啟下一個編號 Feature（如 `002-xxx`）並進入 Phase 0 |
-| `@revise` | 規格修訂模式：先更新 `spec.md` / `plan.md`，再同步調整 `tasks.md` 與程式碼 |
+| `@revise` | 規格修訂模式：先更新 `spec.md` / `plan.md`，再將受影響任務退回 `[ ]`（或補新任務）重驗 |
 | `@fast` | 小型改動快速通道（3 行迷你計畫確認後直接實作與驗證） |
 | `@compact` | 將目前共識與進度濃縮寫入 `docs/STATE.md`，方便立刻開新對話省 Token |
